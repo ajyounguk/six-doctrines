@@ -227,13 +227,17 @@ src/
   viewer/    canvas renderer + UI, bundled by esbuild into public/app.js
 public/      index.html, styles.css, built app.js
 scripts/     bot.ts, an example MCP agent
+test/        end-to-end test (unit tests sit next to the code they cover)
 ```
 
 ```bash
-npm test            # engine tests
+npm test            # unit tests: engine, turn clock, host checks
+npm run test:e2e    # starts a real server; checks HTTP, MCP and WebSocket, and plays a bot match
 npm run typecheck
 npm run dev         # server with auto-restart (run `npm run watch:viewer` alongside for viewer changes)
 ```
+
+GitHub Actions runs the typecheck and both test suites on every pull request and on `main`, on Node 22 and 24.
 
 ---
 
