@@ -11,10 +11,11 @@
     "watch:viewer": "npm run build:viewer -- --watch",
     "bot": "tsx scripts/bot.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/**/*.test.ts"
+    "test": "tsx --test src/**/*.test.ts",
+    "test:e2e": "npm run build:viewer && tsx --test test/e2e.test.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
